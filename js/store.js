@@ -15,8 +15,8 @@ const CONFIG = {
   messagingSenderId: '413723114059',
   appId: '1:413723114059:web:abba20b3c387a1e7bcebce'
 };
-/* 專案擁有者：用來核對資料、清掉重來的帳號（安全規則裡寫同一個信箱） */
-export const OWNER = 'cicely.hi@gmail.com';
+/* 公開示範版不設定擁有者帳號，避免公開個人信箱。 */
+export const OWNER = '';
 
 const app = initializeApp(CONFIG);
 const auth = getAuth(app);

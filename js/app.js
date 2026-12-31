@@ -1,10 +1,10 @@
 /* 畫面程式：首頁、點班表單、點班總覽、基本量設定。資料從 store.js 來，表單內容從 forms.js 來 */
-import { SHIFTS, SH, REASONS, DEFAULT_NURSES, FORMS, FM, ADD_FROM, itemKey, applyItems, hiddenItems } from './forms.js?v=20270101001500';
+import { SHIFTS, SH, REASONS, DEFAULT_NURSES, FORMS, FM, ADD_FROM, itemKey, applyItems, hiddenItems } from './forms.js?v=20261231165028';
 import { start, OWNER, saveRecord, saveBase, saveFloor, markActive, clearActive, seedDemo, resetDemo, googleLogin, logout,
-  saveNurse, removeNurse, seedNurses, saveItems } from './store.js?v=20270101001500';
-import { floorHTML, bindFloorDrag } from './floor.js?v=20270101001500';
-import { fidFrom, startScan, stopScan, stickersHTML } from './qr.js?v=20270101001500';
-import { guideHTML, GUIDE_KEY } from './guide.js?v=20270101001500';
+  saveNurse, removeNurse, seedNurses, saveItems } from './store.js?v=20261231165028';
+import { floorHTML, bindFloorDrag } from './floor.js?v=20261231165028';
+import { fidFrom, startScan, stopScan, stickersHTML } from './qr.js?v=20261231165028';
+import { guideHTML, GUIDE_KEY } from './guide.js?v=20261231165028';
 
 /* ===== 圖示：直接寫在檔案裡，不靠外部 CDN，任何環境都顯示得出來 ===== */
 const IC={
@@ -51,7 +51,7 @@ function localSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 const isHead=()=>S.role==='head';
 /* 擁有者（專案建立人）用 Google 登入後才能清掉重來，避免同學誤刪大家的試用紀錄 */
 const isOwner=()=>!!(S.user&&!S.user.isAnonymous&&S.user.email===OWNER);
-const TRIAL_NOTE='所有人都能點班、看點班總覽。試用版每位同學都能切換成護理長試用；正式版只有護理長和指定主管能改備品基本量、調整平面圖位置。';
+const TRIAL_NOTE='公開試用版任何訪客都能切換成護理長並修改共用資料；這不是臨床工具，請只用示範資料，不可輸入真實病人或員工資訊。正式版須使用醫院帳號驗證身分並設定資料權限。';
 
 function startCloud(){
   start({
@@ -241,7 +241,7 @@ function homeView(){
   return `
     <h1 class="page">本班點班</h1>
     <p class="lede">${cs.name}（${cs.code}）・點一張表開始，數量正常按「全部符合」就好</p>
-    <div class="demo">${IC.info}<div><b>試用版・大家共用</b>：每個人看到的是同一份紀錄，有人送出其他人馬上看得到。紀錄是示範資料，請勿輸入真實病人資料。<br>右上角可以切換「護理師／護理長」。${TRIAL_NOTE}</div></div>
+    <div class="demo">${IC.info}<div><b>公開試用版・大家共用</b>：每個人看到的是同一份紀錄，有人送出其他人馬上看得到。請勿輸入真實病人或員工資料。<br>右上角可以切換「護理師／護理長」。${TRIAL_NOTE}</div></div>
     ${missMonth?`<div class="alert">${IC.warn}本月有 ${missMonth} 次逾時未點<button data-tab="overview">看總覽</button></div>`:''}
     <button class="scanbtn" data-act="scan">${IC.qr}<span><b>掃碼點班</b><small>掃點班位置上的 QR 碼，直接進那張表</small></span></button>
     <div class="slotlabel">今天 ${md(today)}<span>${pending?`還有 ${pending} 張待點`:'本班都點完了'}</span>
@@ -797,8 +797,9 @@ async function delNurse(id){
   catch(e){toast('沒有移除成功，請檢查網路再試');render();}
 }
 
-/* 頁尾的擁有者區：只有專案擁有者用 Google 登入後能清掉重來，同學切成護理長也看不到這顆按鈕 */
+/* 公開示範版未設定擁有者，因此不提供登入與清除資料功能。 */
 function ownerView(){
+  if(!OWNER)return '<p class="ownerline">公開示範版已停用擁有者登入與清除資料功能。</p>';
   const u=S.user;
   if(!isOwner()){
     const who=u&&!u.isAnonymous?`<b>${esc(u.email)}</b> 不是專案擁有者。<button class="linkbtn" data-act="logout">登出</button>`:`專案擁有者登入後可以清掉試用紀錄重來。<button class="linkbtn" data-act="login">擁有者登入</button>`;

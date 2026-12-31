@@ -14,18 +14,21 @@
 | `js/guide.js` | 使用說明彈窗內容 |
 | `js/floor.js` | 平面圖：圖示位置、拖動（護理長才能調整） |
 | `img/a051-floor.jpg` | A051 病房平面圖（從牆上消防逃生圖翻拍裁切） |
+| `tools/bump.py` | 更新靜態檔案版本號 |
+| `guard/功能清單.json` | GitHub Actions 功能檢查清單 |
 
 ## 雲端
-- Firebase 專案：`yangming-checklist`（擁有者 cicely.hi@gmail.com）
+- Firebase 專案：`yangming-checklist`
 - 組員：點開連結自動匿名登入，可讀、可新增點班紀錄；紀錄送出後不能改
 - 所有人都能點班、看點班總覽；有人打開表單時，其他人會看到「某某正在點」
 - 身分切換：右上角可切「護理師／護理長」。護理長多了改基本量、調整平面圖位置、印 QR 貼紙。
   試用版每個人都能自己切；正式版要改成由醫院帳號決定身分
-- 擁有者：cicely.hi@gmail.com 用 Google 登入後才能清掉試用資料重來；要給別人看後台資料，從 Firebase 控制台把對方加成專案成員
+- 公開示範版使用匿名點班人員標籤，並停用擁有者登入與清除資料功能
 - 安全規則在 Firebase 控制台 › Firestore › 規則
 
 ## 注意
-- 只能放示範資料，不可輸入真實病人資料。
+- 這是課堂試用作品，不是臨床工具；只能放示範資料，不可輸入真實病人或員工資料。
+- GitHub Pages 網站是公開的。正式使用前須檢查 Firebase Authentication 授權網域與 Firestore 安全規則，並完成正式身分驗證與權限控管。
 
 ## 上傳前
 - 每次改完先跑 `python3 tools/bump.py` 再上傳。它會換掉所有檔案的版本號，打開網頁時發現有新版就會自動重開，不會有人卡在舊版。

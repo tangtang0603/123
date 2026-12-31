@@ -48,7 +48,7 @@ export function guideHTML(trialNote) {
       </table></div>
       <p class="guide-tip">儀器借用用的是這次做好的 QR 掃碼功能，只差把「一個位置一張碼」改成「一台儀器一張碼」。</p>
 
-      <p class="guide-note">${trialNote}<br>裡面都是示範資料，請不要輸入真實病人資料。</p>
+      <p class="guide-note">${trialNote}<br>只可使用示範資料，請勿輸入真實病人或員工資料。</p>
       <button class="submit wide" data-act="guide-close">開始使用</button>
     </div></div>`;
 }
